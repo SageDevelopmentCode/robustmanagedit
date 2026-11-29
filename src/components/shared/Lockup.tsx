@@ -24,7 +24,7 @@ export function Lockup({ tone = "light", showSub = true, size = "md", className 
       />
       <span className="flex flex-col leading-none">
         <span className={`font-display font-bold tracking-[-0.015em] ${size === "lg" ? "text-[1.45rem]" : "text-[1.12rem]"} ${name}`}>{brand.name}</span>
-        {showSub && <span className={`mt-1 text-[0.66rem] font-medium tracking-[0.02em] ${sub}`}>{brand.legalName}</span>}
+        {showSub && <span className={`mt-1 text-xs font-medium tracking-[0.01em] ${sub}`}>{brand.legalName}</span>}
       </span>
     </span>
   );

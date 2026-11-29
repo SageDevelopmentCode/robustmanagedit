@@ -19,10 +19,22 @@ export type ContactFormClasses = {
  * Any element with `data-help="<option>"` anywhere on the page pre-selects that
  * option when clicked (used by "Get the free guide", "Something's broken", etc.).
  */
-export function ContactForm({ classes, submitLabel = "Send message" }: { classes: ContactFormClasses; submitLabel?: string }) {
+export function ContactForm({
+  classes,
+  submitLabel = "Send message",
+  defaultHelp,
+}: {
+  classes: ContactFormClasses;
+  submitLabel?: string;
+  /** Topic preselected in "How can we help?" (must be one of helpOptions). */
+  defaultHelp?: string;
+}) {
   const id = useId();
-  const [help, setHelp] = useState(helpOptions[0]);
+  const [help, setHelp] = useState(defaultHelp && helpOptions.includes(defaultHelp) ? defaultHelp : helpOptions[0]);
   const [sent, setSent] = useState(false);
+  /** The composed email, kept so visitors whose mail app didn't open can copy it into webmail. */
+  const [draft, setDraft] = useState("");
+  const [copied, setCopied] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -62,6 +74,8 @@ export function ContactForm({ classes, submitLabel = "Send message" }: { classes
     const link = document.createElement("a");
     link.href = `${contact.emailHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     link.click();
+    setDraft(`To: ${contact.email}\nSubject: ${subject}\n\n${body}`);
+    setCopied(false);
     setSent(true);
   }
 
@@ -80,9 +94,21 @@ export function ContactForm({ classes, submitLabel = "Send message" }: { classes
           </a>
           . For urgent issues, please call.
         </p>
-        <button type="button" onClick={() => setSent(false)} className={`mt-5 ${classes.button}`}>
-          Edit message
-        </button>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => navigator.clipboard?.writeText(draft).then(() => setCopied(true), () => setCopied(false))}
+            className={classes.button}
+          >
+            Copy message
+          </button>
+          <button type="button" onClick={() => setSent(false)} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+            Edit message
+          </button>
+          <span aria-live="polite" className={classes.hint ?? ""}>
+            {copied ? "Copied. Paste it into an email to us." : ""}
+          </span>
+        </div>
       </div>
     );
   }
