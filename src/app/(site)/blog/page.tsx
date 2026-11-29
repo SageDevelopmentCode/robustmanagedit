@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Rss } from "lucide-react";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { RibbonField } from "@/components/site/RibbonField";
 import { ContactSection, CtaBand, HeroCtas } from "@/components/site/sections";
 import { Breadcrumbs, Container, Section, SectionHeading } from "@/components/site/ui";
 import { authorRole, blogPage as copy, formatDate, posts } from "@/content/blog";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { BLOG_FEED, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({ title: copy.seoTitle, description: copy.metaDescription, path: "/blog" });
+export const metadata = pageMetadata({ title: copy.seoTitle, description: copy.metaDescription, path: "/blog", rss: true });
 
 const breadcrumbs = breadcrumbJsonLd([
   { name: "Home", path: "/" },
@@ -60,6 +60,9 @@ export default function BlogPage() {
             </li>
           ))}
         </ol>
+        <a href={BLOG_FEED} className="mt-14 inline-flex min-h-11 items-center gap-2 font-semibold text-brand">
+          <Rss className="size-4" aria-hidden="true" /> {copy.rssLabel}
+        </a>
       </Section>
 
       <CtaBand eyebrow="Free assessment" title={copy.ctaTitle} cta={{ label: "Book my assessment", href: "#contact", help: "Free security assessment" }} />

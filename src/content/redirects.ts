@@ -28,14 +28,12 @@ export const legacyRedirects: Record<string, string> = {
   "content-resources": "/blog",
   events: "/blog",
   event: "/blog",
-  // Old "expertise" pages → the service that covers them.
+  // Old "expertise" pages → the service that covers them. (/endpoint-security, /vulnerability-management
+  // and /incident-response are service pages now and redirect via their legacyPath.)
   "what-we-do": "/services",
   "all-expertise": "/services",
   "cloud-security": "/services/cloud-management",
   compliance: "/services/compliance",
-  "endpoint-security": "/services/cybersecurity",
-  "incident-response": "/services/cybersecurity",
-  "vulnerability-management": "/services/security-monitoring",
   "security-monitoring": "/services/security-monitoring",
   siem: "/services/siem",
   // Old contact, scheduling and help-desk pages → the contact section.
@@ -47,7 +45,8 @@ export const legacyRedirects: Record<string, string> = {
   livechat: "/#contact",
   referral: "/#contact",
   helpdesk: "/#contact",
-  // Not redirected (no equivalent page): /cookie-policy and the old site builder's /web/login,
+  "cookie-policy": "/privacy-policy#cookies",
+  // Not redirected (no equivalent page): the old site builder's /web/login,
   // /web/reset_password and /website/info. They return the 404 page.
 };
 

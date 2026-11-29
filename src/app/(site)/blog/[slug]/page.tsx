@@ -20,7 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = postBySlug[(await params).slug];
   if (!p) return {};
-  return pageMetadata({ title: p.seoTitle, description: p.metaDescription, path: `/blog/${p.slug}`, image: ogBlogImage(p.slug), type: "article" });
+  return pageMetadata({ title: p.seoTitle, description: p.metaDescription, path: `/blog/${p.slug}`, image: ogBlogImage(p.slug), type: "article", rss: true });
 }
 
 export default async function PostPage({ params }: Props) {

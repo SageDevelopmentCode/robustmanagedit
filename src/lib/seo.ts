@@ -33,6 +33,7 @@ export const absoluteUrl = (path = "/") => new URL(path, SITE.url).toString();
 export const OG_DEFAULT = "/og/home.png";
 export const OG_HOW_IT_WORKS = "/og/how-it-works.png";
 export const OG_ABOUT = "/og/about-us.png";
+export const BLOG_FEED = "/blog/feed.xml";
 export const ogBlogImage = (slug: string) => `/og/blog/${slug}.png`;
 export const ogStoryImage = (slug: string) => `/og/client-stories/${slug}.png`;
 export const ogServiceImage = (slug: string) => `/og/services/${slug}.png`;
@@ -53,6 +54,7 @@ export function pageMetadata({
   type = "website",
   absoluteTitle = false,
   image = OG_DEFAULT,
+  rss = false,
 }: {
   title: string;
   description: string;
@@ -62,12 +64,14 @@ export function pageMetadata({
   absoluteTitle?: boolean;
   /** Share image path, 1200×630 PNG. */
   image?: string;
+  /** Advertise the blog RSS feed (/blog/feed.xml) in <head>. */
+  rss?: boolean;
 }): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE.name}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...(rss ? { types: { "application/rss+xml": [{ url: BLOG_FEED, title: `${SITE.name} blog` }] } } : {}) },
     openGraph: {
       title: fullTitle,
       description,

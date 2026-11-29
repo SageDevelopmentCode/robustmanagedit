@@ -11,7 +11,8 @@
  */
 import { team } from "./site";
 
-export type Block = { type: "h2" | "h3" | "p"; text: string } | { type: "ul"; items: string[] };
+/** `id` makes a heading linkable (e.g. /privacy-policy#cookies). */
+export type Block = { type: "h2" | "h3" | "p"; text: string; id?: string } | { type: "ul"; items: string[] };
 
 export type Post = {
   slug: string;
@@ -247,6 +248,7 @@ export const blogPage = {
   lead: "Our team's take on the breaches and outages making headlines, and what they mean for organizations like yours.",
   listTitle: "Latest posts",
   moreTitle: "More from the blog",
+  rssLabel: "Subscribe via RSS",
   ctaTitle: "Wondering how your business would hold up? Find out with a free assessment.",
   seoTitle: "Cybersecurity Blog for SoCal Businesses",
   metaDescription:

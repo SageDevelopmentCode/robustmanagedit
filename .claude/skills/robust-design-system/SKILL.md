@@ -112,7 +112,8 @@ Rules:
 | --- | --- | --- |
 | `UtilityBar` | `components/shared/UtilityBar.tsx` | Breach-hotline bar; already in the layout |
 | `MegaHeader` | `components/shared/MegaHeader.tsx` | Header with Services/Industries mega-menus and mobile drawer; menu items come from `src/content/nav.ts` |
-| `SiteFooter` | `components/shared/SiteFooter.tsx` | Footer; columns built from content files |
+| `SiteFooter` | `components/shared/SiteFooter.tsx` | Footer; columns built from content files, `SocialLinks` under the blurb, legal links (from `legal.ts`) in the bottom bar |
+| `SocialLinks` | `components/shared/SocialLinks.tsx` | LinkedIn + Instagram marks (inline SVG, 44px targets); URLs from `contact` in `site.ts` |
 | `Lockup` / `OfficialLockup` | `components/shared/` | Logo (see §1) |
 | `ContactForm` | `components/shared/ContactForm.tsx` | Composes a mailto (no backend yet). `defaultHelp` preselects a topic. Any element with `data-help="<helpOptions value>"` preselects it on click |
 | `CountUp` | `components/shared/CountUp.tsx` | Animated stat numbers (only `real: true` stats) |
@@ -136,6 +137,7 @@ Rules:
 | `LegacyRedirect` | `components/site/LegacyRedirect.tsx` | Old-URL stub (meta refresh + fallback link) and `legacyRedirectMetadata(to)`. Used by `[legacy]` and the nested old blog paths |
 | `PageSkeleton` | `components/site/Skeleton.tsx` | Loading state for `loading.tsx`: black hero bars + a white section (`variant="page"` ruled 3-col cards, `"article"` paragraph lines). `role="status"`, pulses only under `motion-safe` |
 | `NotFoundSuggestion` | `components/site/NotFoundSuggestion.tsx` | 404 "Were you looking for …?": closest real route to the mistyped path (edit distance), nothing when no route is close |
+| `LegalPage` | `components/site/LegalPage.tsx` | Policy pages: short black hero (no RibbonField) with "Last updated", `ArticleBody`, ContactSection |
 | `ServiceLinkRow` | 〃 | Plain text links to every service plus "All services" (black sections); internal linking |
 
 ## 6. Page recipes
@@ -211,6 +213,10 @@ Rules:
 **Blog** (`/blog`, `src/content/blog.ts`): hero → ruled post rows (date · author left; title, excerpt, "Read the post" right) → CtaBand → ContactSection.
 
 **Blog post** (`/blog/<slug>`): hero (date eyebrow, article H1 `text-4xl sm:text-6xl lg:text-[4.25rem]` because titles run long, optional subtitle, byline "Name, Role") → `ArticleBody` + optional source → two more posts → CtaBand → ContactSection. **Add a post:** add one entry at the top of `posts` (author must be in `team`); page, index row, share image, sitemap entry and JSON-LD derive from it.
+
+**Legal pages** (`/privacy-policy`, `/terms-of-use`, `/accessibility`, content in `src/content/legal.ts`): `LegalPage` only. They're drafts for legal review. **Adding analytics, cookies, a form backend, chat or any third-party embed means updating the privacy policy first** (today the site sets no cookies and loads no trackers). Heading blocks can carry an `id` for deep links (`/privacy-policy#cookies`).
+
+**Blog feed:** `/blog/feed.xml` (RSS 2.0, `src/app/blog/feed.xml/route.ts`) is built from `posts`; blog pages advertise it with `pageMetadata({ …, rss: true })`.
 
 **Loading states:** `src/app/(site)/loading.tsx` shows `<PageSkeleton />` for every page during in-site navigation (header and footer stay). Long-form templates (`blog/[slug]`, `client-stories/[slug]`) have their own `loading.tsx` with `variant="article"`. A new template whose layout differs a lot from "hero + cards" gets its own `loading.tsx` with the closest variant. Photo areas on light backgrounds get `bg-neutral-200` so they don't flash white while the image loads; dark ones already sit on black.
 
@@ -315,7 +321,7 @@ export const metadata = pageMetadata({ title, description, path: "/route", image
 - Name, address, phone and hours must match `contact` in `site.ts` exactly. The same values must appear on the Google Business Profile.
 
 **Sitemap and robots:**
-- `src/app/sitemap.ts` lists `/`, `/services`, `/industries`, `/how-it-works`, `/client-stories`, `/about-us`, `/blog` and every service, industry, story and post automatically. **When you add a new route type, add it to the sitemap.**
+- `src/app/sitemap.ts` lists `/`, `/services`, `/industries`, `/how-it-works`, `/client-stories`, `/about-us`, `/blog`, the legal pages and every service, industry, story and post automatically. **When you add a new route type, add it to the sitemap.**
 - Legacy redirect stubs and the 404 stay out of it.
 
 **On-page:**
@@ -336,6 +342,7 @@ export const metadata = pageMetadata({ title, description, path: "/route", image
 ## 11. Definition of done
 
 1. `npm run lint` and `npm run build` pass (static export to `out/`).
+   `output: "export"` is applied only during `next build` (see `next.config.ts`), so `npm run dev` shows the real 404 page for unknown URLs instead of an export error. Export-only problems therefore surface in the build, so always run it.
 2. Browser check at **1440×900** and **375×812**: every section renders, no console errors, `scrollWidth === innerWidth` (no sideways scroll).
 3. Interactions work: mega-menu (mouse and keyboard), mobile drawer, any rings/tabs/accordions, and the `data-help` / `defaultHelp` preselect.
 4. Contrast spot-check of any new color pairing against §2.

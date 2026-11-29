@@ -8,13 +8,16 @@
  * No invented statistics. Add a service here and its page, menu item, footer link and legacy redirect appear.
  */
 import type { IndustrySlug } from "./industries";
-import { images } from "./site";
+import { contact, images } from "./site";
 
 export type ServiceSlug =
   | "managed-it"
   | "cybersecurity"
   | "security-monitoring"
   | "siem"
+  | "endpoint-security"
+  | "vulnerability-management"
+  | "incident-response"
   | "cloud-management"
   | "backup-recovery"
   | "compliance";
@@ -156,7 +159,7 @@ export const services: ServiceDetail[] = [
     ],
     industries: ["manufacturing", "financial", "medical"],
     proofOrg: "AdIndustries",
-    related: ["security-monitoring", "siem", "compliance"],
+    related: ["endpoint-security", "incident-response", "security-monitoring"],
     image: images.cables,
     legacyPath: "/our-cybersecurity-services",
     seoTitle: "Cybersecurity Services in Whittier, CA",
@@ -268,6 +271,158 @@ export const services: ServiceDetail[] = [
     seoTitle: "Managed SIEM & Log Monitoring",
     metaDescription:
       "Managed SIEM for Southern California organizations: deployment, 24/7 monitoring, threat detection, log management and continuous optimization.",
+  },
+  {
+    slug: "endpoint-security",
+    name: "Endpoint Security",
+    summary: "Antivirus, hardened configurations, monitoring and encryption for every laptop, desktop and server.",
+    pillar: "protect",
+    layer: "endpoint",
+    help: "Cybersecurity & monitoring",
+    headline: "Every device is a front line. We secure all of them.",
+    intro:
+      "Endpoints are the frontline defenders of your data. We secure every laptop, desktop and server in your organization with layered protection: advanced antivirus, tailored security settings, real-time monitoring and training for the people who use them, focused on stopping threats before they reach a device.",
+    capabilities: [
+      { title: "Endpoint protection", body: "Advanced antivirus and endpoint protection tools that guard every device against a wide range of threats." },
+      { title: "Security configuration", body: "Device settings tailored to your organization and tuned to close the gaps attackers look for." },
+      { title: "Monitoring and threat detection", body: "Real-time monitoring of your endpoints with advanced detection, so incidents are spotted and handled promptly." },
+      { title: "Patching and device management", body: "Automated patching and central device management that keep every machine current and accounted for." },
+      { title: "Encryption and remote disable", body: "Encrypted laptops and remote device management, so a lost or stolen device doesn't become a data breach." },
+      { title: "User training", body: "Regular training that helps your staff recognize and avoid threats on the devices they use every day." },
+    ],
+    faqs: [
+      {
+        q: "What counts as an endpoint?",
+        a: "Any device that connects to your network: laptops, desktops and servers. Each one is a possible way in for attackers, so each one needs protection.",
+      },
+      {
+        q: "Isn't antivirus enough?",
+        a: "Not on its own. Antivirus is one layer. We combine it with hardened configurations, patching, monitoring and user training, so a threat that slips past one layer is caught by another.",
+      },
+      {
+        q: "What happens if a laptop is lost or stolen?",
+        a: "With encryption and remote device management in place, the data on it stays protected and we can disable the device remotely. We did this for Spiritt, encrypting their laptops with BitLocker.",
+      },
+      {
+        q: "Are our devices monitored 24/7?",
+        a: "Yes. Monitoring runs around the clock, so suspicious activity on a device is detected and handled quickly, including nights and weekends.",
+      },
+      {
+        q: "Does endpoint security work for remote staff?",
+        a: "Yes. Protection, patching and monitoring follow the device, so laptops are covered whether your team works in the office, at home or on the road.",
+      },
+      {
+        q: "Where do we start?",
+        a: "With a free assessment. We review your devices and settings and show you where you're exposed before you commit to anything.",
+      },
+    ],
+    industries: ["manufacturing", "nonprofit", "medical", "financial"],
+    proofOrg: "Spiritt",
+    proofNote: "Encrypted laptops and remote device management",
+    related: ["cybersecurity", "vulnerability-management", "security-monitoring"],
+    image: images.engineer,
+    legacyPath: "/endpoint-security",
+    seoTitle: "Endpoint Security Services",
+    metaDescription:
+      "Endpoint security for Southern California organizations: antivirus, hardened configurations, 24/7 monitoring, patching, encryption and user training.",
+  },
+  {
+    slug: "vulnerability-management",
+    name: "Vulnerability Management",
+    summary: "Continuous scanning, prioritized fixes and fast patching that close weaknesses before attackers find them.",
+    pillar: "protect",
+    layer: "monitoring",
+    help: "Cybersecurity & monitoring",
+    headline: "Find the weak spots first. Fix them fast.",
+    intro:
+      "A strong vulnerability management program goes beyond finding problems. We continuously scan your infrastructure, applications and networks, rank what we find by real risk, and close the gaps with prompt patching, so attackers have less time and fewer ways in.",
+    capabilities: [
+      { title: "Continuous scanning", body: "Ongoing scans that identify vulnerabilities promptly as new threats emerge, with clear insight into where you're weak." },
+      { title: "Vulnerability assessments", body: "Regular assessments of your systems that find and fix weaknesses before attackers discover them." },
+      { title: "Risk prioritization", body: "We rank vulnerabilities by severity and potential harm, so the most critical ones get fixed first." },
+      { title: "Patch management", body: "Security fixes applied promptly to close what we find, shrinking the window attackers have to exploit it." },
+      { title: "Threat intelligence", body: "We track emerging threats and attack methods and tailor your defenses to the risks your organization actually faces." },
+      { title: "Compliance reporting", body: "Regular reports that show auditors, insurers and customers you're finding and fixing weaknesses." },
+    ],
+    faqs: [
+      {
+        q: "What is vulnerability management?",
+        a: "An ongoing cycle of finding weaknesses in your systems, ranking them by risk and fixing them. It's how you close the doors attackers look for before they use them.",
+      },
+      {
+        q: "How often should we scan?",
+        a: "Regular scheduled scans are the baseline, with more frequent scans for critical systems and whenever a major new threat emerges. How often depends on your risk and how quickly your environment changes.",
+      },
+      {
+        q: "We found more vulnerabilities than we can fix. Where do we start?",
+        a: "With the ones that matter most. We prioritize by severity and the harm each could cause, so your effort goes to the most critical fixes first.",
+      },
+      {
+        q: "Is this the same as patching?",
+        a: "Patching is part of it. Vulnerability management also covers finding issues patches don't fix, such as weak settings, and proving to auditors that you're on top of it.",
+      },
+      {
+        q: "Does it help with compliance?",
+        a: "Yes. Many regulations and insurers expect regular scanning and documented remediation, and our reports provide that record.",
+      },
+    ],
+    industries: ["manufacturing", "financial", "medical"],
+    proofOrg: "YMCA Whittier",
+    related: ["security-monitoring", "endpoint-security", "compliance"],
+    image: images.rack,
+    legacyPath: "/vulnerability-management",
+    seoTitle: "Vulnerability Management Services",
+    metaDescription:
+      "Vulnerability management for Southern California businesses: continuous scanning, risk-based prioritization, prompt patching and compliance reporting.",
+  },
+  {
+    slug: "incident-response",
+    name: "Incident Response",
+    summary: "A plan before anything happens, fast containment when it does, and root-cause fixes after.",
+    pillar: "protect",
+    layer: "monitoring",
+    help: "Cybersecurity & monitoring",
+    headline: "When something happens, you're not alone.",
+    intro:
+      "Our incident response is built around your organization's own risks. Continuous monitoring catches incidents in real time; when one happens, we contain it, restore normal operations, and investigate the root cause so it can't happen twice. Then we use what we learned to make your team better prepared.",
+    capabilities: [
+      { title: "Response planning", body: "An incident response plan tailored to your risks, so everyone knows what to do before anything happens." },
+      { title: "Threat detection", body: "Continuous monitoring that identifies incidents quickly, minimizing their impact." },
+      { title: "Containment and recovery", body: "Fast containment, then systems and data restored from tested backups to get you running again." },
+      { title: "Forensic analysis", body: "A thorough investigation after an incident to find the root cause and the full scope of what happened." },
+      { title: "Compliance-ready response", body: "A response that meets your regulatory obligations for handling and reporting incidents, even under pressure." },
+      { title: "Training and improvement", body: "Lessons from every incident feed back into your plan, with training that improves your team's readiness." },
+    ],
+    faqs: [
+      {
+        q: "We've been hacked. What should we do right now?",
+        a: `Call us right away at ${contact.phone}. Our help desk answers 24/7 and will walk you through the next steps.`,
+      },
+      {
+        q: "What does incident response involve?",
+        a: "Planning ahead, detecting incidents quickly, containing them, restoring normal operations and finding the root cause, then closing the gap so it can't happen twice.",
+      },
+      {
+        q: "How quickly can you respond?",
+        a: "Our help desk and monitoring run 24/7, and our engineers in Whittier can come onsite across Greater Los Angeles and Orange County. The exact timeline depends on the incident; our goal is always to contain it fast and minimize downtime.",
+      },
+      {
+        q: "Why plan before an incident?",
+        a: "Because decisions made in a crisis are slower and riskier. A plan made in advance means a faster response, and many regulations require you to respond in specific ways and timeframes.",
+      },
+      {
+        q: "Will we find out how it happened?",
+        a: "Yes. After containment we investigate the root cause and full scope of the incident, then fix the weakness and update your plan and training.",
+      },
+    ],
+    industries: ["manufacturing", "financial", "medical", "nonprofit"],
+    proofOrg: "AdIndustries",
+    related: ["security-monitoring", "backup-recovery", "cybersecurity"],
+    image: images.networkTech,
+    legacyPath: "/incident-response",
+    seoTitle: "Incident Response Services",
+    metaDescription:
+      "Incident response for Southern California organizations: response planning, 24/7 detection, fast containment, recovery from tested backups and root-cause fixes.",
   },
   {
     slug: "cloud-management",
@@ -438,7 +593,7 @@ export const servicesByPillar = (pillar: PillarId) => services.filter((s) => s.p
 
 /** Defense Rings layer → the service page that covers it (used to link the diagram). */
 export const layerService: Record<string, ServiceSlug> = {
-  endpoint: "cybersecurity",
+  endpoint: "endpoint-security",
   identity: "cybersecurity",
   email: "cybersecurity",
   network: "managed-it",

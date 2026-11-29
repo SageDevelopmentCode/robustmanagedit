@@ -214,7 +214,7 @@ export function MegaHeader({ theme, ctaLabel = "Free assessment" }: { theme: Meg
       >
         {open && (
           <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_340px] gap-10 px-10 py-9">
-            <ul className={`grid gap-x-8 gap-y-1 ${open === "services" ? "grid-cols-2" : "grid-cols-2"}`}>
+            <ul className={`grid gap-x-8 gap-y-1 ${open === "services" ? "grid-cols-3" : "grid-cols-2"}`}>
               {items.map((it) => (
                 <li key={it.label}>
                   <Link href={it.href} onClick={() => setOpen(null)} className={`group block rounded-md px-4 py-3.5 transition ${theme.itemHover}`}>

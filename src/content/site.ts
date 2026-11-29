@@ -41,8 +41,8 @@ export const contact = {
   officeHoursSpec: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "17:00" },
   /** Help desk and monitoring availability (confirmed by the owner). */
   supportHours: "24/7",
-  linkedin: "https://www.linkedin.com/company/robustmanagedit",
-  instagram: "https://www.instagram.com/robustmanagedit",
+  linkedin: "https://www.linkedin.com/company/rjcomputersinc/",
+  instagram: "https://www.instagram.com/robustmanagedit/",
 };
 
 export type ServiceId =

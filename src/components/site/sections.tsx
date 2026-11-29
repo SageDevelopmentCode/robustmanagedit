@@ -340,7 +340,7 @@ export function ArticleBody({ blocks, className = "" }: { blocks: Block[]; class
       {blocks.map((b, i) => {
         if (b.type === "h2")
           return (
-            <h2 key={i} className="mt-14 font-display text-3xl font-semibold tracking-[-0.02em] text-black first:mt-0">
+            <h2 key={i} id={b.id} className="mt-14 scroll-mt-24 font-display text-3xl font-semibold tracking-[-0.02em] text-black first:mt-0">
               {b.text}
             </h2>
           );

@@ -1,6 +1,8 @@
 import { OfficialLockup } from "@/components/shared/OfficialLockup";
 import { Lockup } from "@/components/shared/Lockup";
 import Link from "next/link";
+import { SocialLinks } from "@/components/shared/SocialLinks";
+import { legalDocs } from "@/content/legal";
 import { brand, contact, partners } from "@/content/site";
 import { industries } from "@/content/industries";
 import { services } from "@/content/services";
@@ -40,6 +42,7 @@ export function SiteFooter({ theme, officialLockup = false }: { theme: FooterThe
             <p className={`mt-5 max-w-xs text-sm leading-relaxed ${theme.muted}`}>
               {brand.descriptor}. Managed IT, cybersecurity and compliance for Southern California organizations since {brand.founded}.
             </p>
+            <SocialLinks className="-ml-3 mt-4" linkClassName={theme.link} />
           </div>
           {cols.map((c) => (
             <nav key={c.h} aria-label={c.h}>
@@ -85,6 +88,17 @@ export function SiteFooter({ theme, officialLockup = false }: { theme: FooterThe
           <p>
             © {year} {brand.legalName}. Serving {contact.serviceArea}.
           </p>
+          <nav aria-label="Legal">
+            <ul className="flex flex-wrap items-center gap-x-5">
+              {legalDocs.map((d) => (
+                <li key={d.slug}>
+                  <Link href={`/${d.slug}`} className={`inline-flex min-h-11 items-center lg:min-h-0 ${theme.link}`}>
+                    {d.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <p>{partners.filter((p) => p.real).map((p) => p.name).join(" · ")}</p>
         </div>
       </div>
