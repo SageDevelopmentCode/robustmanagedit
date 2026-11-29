@@ -1,6 +1,9 @@
 import { OfficialLockup } from "@/components/shared/OfficialLockup";
 import { Lockup } from "@/components/shared/Lockup";
-import { allServices, brand, contact, industries, partners } from "@/content/site";
+import Link from "next/link";
+import { brand, contact, partners } from "@/content/site";
+import { industries } from "@/content/industries";
+import { services } from "@/content/services";
 
 export type FooterTheme = { root: string; heading: string; link: string; muted: string; divider: string; accent?: string; sub?: string };
 
@@ -8,15 +11,16 @@ export type FooterTheme = { root: string; heading: string; link: string; muted: 
 export function SiteFooter({ theme, officialLockup = false }: { theme: FooterTheme; officialLockup?: boolean }) {
   const year = new Date().getFullYear();
   const cols = [
-    { h: "Services", items: allServices.map((s) => ({ label: s.name, href: "#services" })) },
-    { h: "Industries", items: industries.map((i) => ({ label: i.name, href: "#industries" })) },
+    { h: "Services", items: [...services.map((s) => ({ label: s.name, href: `/services/${s.slug}` })), { label: "All services", href: "/services" }] },
+    { h: "Industries", items: [...industries.map((i) => ({ label: i.name, href: `/industries/${i.slug}` })), { label: "All industries", href: "/industries" }] },
     {
       h: "Company",
       items: [
-        { label: "About us", href: "#team" },
-        { label: "Client stories", href: "#results" },
-        { label: "How it works", href: "#process" },
-        { label: "Careers", href: "#contact" },
+        { label: "About us", href: "/about-us" },
+        { label: "Client stories", href: "/client-stories" },
+        { label: "Blog", href: "/blog" },
+        { label: "How it works", href: "/how-it-works" },
+        { label: "Careers", href: "/about-us#careers" },
       ],
     },
   ];
@@ -40,12 +44,12 @@ export function SiteFooter({ theme, officialLockup = false }: { theme: FooterThe
           {cols.map((c) => (
             <nav key={c.h} aria-label={c.h}>
               <p className={`text-sm font-semibold ${theme.heading}`}>{c.h}</p>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <ul className="mt-2 text-sm lg:mt-4 lg:space-y-2.5">
                 {c.items.map((i) => (
                   <li key={i.label}>
-                    <a href={i.href} className={theme.link}>
+                    <Link href={i.href} className={`inline-flex min-h-11 items-center lg:min-h-0 ${theme.link}`}>
                       {i.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -53,16 +57,21 @@ export function SiteFooter({ theme, officialLockup = false }: { theme: FooterThe
           ))}
           <div>
             <p className={`text-sm font-semibold ${theme.heading}`}>Contact</p>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-2 text-sm lg:mt-4 lg:space-y-2.5">
               <li>
-                <a href={contact.phoneHref} className={theme.link}>
+                <a href={contact.phoneHref} className={`inline-flex min-h-11 items-center lg:min-h-0 ${theme.link}`}>
                   {contact.phone}
                 </a>
               </li>
               <li>
-                <a href={contact.emailHref} className={theme.link}>
+                <a href={contact.emailHref} className={`inline-flex min-h-11 items-center lg:min-h-0 ${theme.link}`}>
                   {contact.email}
                 </a>
+              </li>
+              <li className={theme.muted}>
+                Office: {contact.officeHours}
+                <br />
+                Support: {contact.supportHours}
               </li>
               <li className={theme.muted}>
                 {contact.street}

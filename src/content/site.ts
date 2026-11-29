@@ -1,5 +1,5 @@
 /**
- * Single source of truth for homepage copy, shared by /v1, /v2 and /v3.
+ * Single source of truth for site-wide copy (brand, contact, testimonials, team, stats, industries).
  *
  * Sources: the recovered robustmanagedit.com homepage (Wayback snapshot
  * 2026-04-13), the old industry and Managed IT pages, and the
@@ -36,18 +36,14 @@ export const contact = {
     "https://www.google.com/maps/search/?api=1&query=13215+E+Penn+St+Suite+210+Whittier+CA+90602",
   serviceArea: "Greater Los Angeles, Orange County and select cities in San Bernardino",
   serviceAreaShort: ["Greater Los Angeles", "Orange County", "San Bernardino"],
+  /** Office hours (shown on the site and in structured data). */
+  officeHours: "Mon–Fri, 8am–5pm",
+  officeHoursSpec: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "17:00" },
+  /** Help desk and monitoring availability (confirmed by the owner). */
+  supportHours: "24/7",
   linkedin: "https://www.linkedin.com/company/robustmanagedit",
   instagram: "https://www.instagram.com/robustmanagedit",
 };
-
-export const nav = [
-  { label: "Services", href: "#services" },
-  { label: "Industries", href: "#industries" },
-  { label: "How it works", href: "#process" },
-  { label: "Results", href: "#results" },
-  { label: "Team", href: "#team" },
-  { label: "Contact", href: "#contact" },
-];
 
 export type ServiceId =
   | "cybersecurity"
@@ -135,99 +131,9 @@ export const pillars: Pillar[] = [
 
 export const allServices = pillars.flatMap((p) => p.services);
 
-export type Industry = {
-  id: "manufacturing" | "nonprofit" | "medical" | "financial";
-  name: string;
-  headline: string;
-  intro: string;
-  risks: string[];
-  controls: { title: string; body: string }[];
-  proof?: string;
-};
+/* Industries live in src/content/industries.ts. */
 
-export const industries: Industry[] = [
-  {
-    id: "manufacturing",
-    name: "Manufacturing",
-    headline: "Protect your IP, your supply chain and the line.",
-    intro:
-      "Connected machines and IIoT devices widen the attack surface. A ransomware hit doesn't just lock files; it stops production.",
-    risks: ["Ransomware halting production", "Theft of designs and proprietary processes", "Supply-chain and vendor compromise", "DoD and customer compliance demands"],
-    controls: [
-      { title: "Intellectual property protection", body: "Safeguard product designs and proprietary processes from theft and espionage." },
-      { title: "Supply chain security", body: "Secure the digital handoffs between your partners and vendors." },
-      { title: "Smart manufacturing security", body: "Access controls and anomaly monitoring for IoT and connected systems." },
-      { title: "Incident response & continuity", body: "A plan to get the line running again fast after an attack or failure." },
-    ],
-    proof: "Mitchell Laboratories met Department of Defense requirements with us.",
-  },
-  {
-    id: "nonprofit",
-    name: "Non-profit",
-    headline: "Enterprise-grade protection on a non-profit budget.",
-    intro:
-      "Donor records, client data and grant requirements, with no in-house IT department. We become that department.",
-    risks: ["Donor and client data exposure", "No dedicated IT staff", "HIPAA and funder requirements", "Tight, unpredictable budgets"],
-    controls: [
-      { title: "Donor data protection", body: "Keep donor and client information confidential to protect trust." },
-      { title: "Secure access controls", body: "Multi-factor authentication and role-based access for staff and volunteers." },
-      { title: "Regular security audits", body: "Find and fix weaknesses before someone else finds them." },
-      { title: "Predictable monthly cost", body: "Proactive support replaces surprise break-fix bills." },
-    ],
-    proof: "Spiritt has relied on us since 2006 for HIPAA compliance and secure remote work.",
-  },
-  {
-    id: "medical",
-    name: "Medical",
-    headline: "HIPAA-ready IT so you can focus on patients.",
-    intro:
-      "Small practices hold the same sensitive records as hospitals, without a hospital's security team.",
-    risks: ["HIPAA violations and fines", "Patient record breaches", "Downtime that cancels appointments", "Phishing aimed at front-desk staff"],
-    controls: [
-      { title: "HIPAA compliance", body: "Safeguards for electronic health records: confidentiality and integrity." },
-      { title: "Secure communication", body: "Encrypted email and file transfer for patient information." },
-      { title: "Incident response & recovery", body: "Swift response and data recovery to keep care running." },
-      { title: "Staff training", body: "Security best practices that cut the risk of accidental breaches." },
-    ],
-  },
-  {
-    id: "financial",
-    name: "Financial & CPA",
-    headline: "Client confidentiality, locked down.",
-    intro:
-      "Accounting firms and CPAs are trusted with the data attackers want most. Your security has to match that trust.",
-    risks: ["Wire fraud and business email compromise", "Client data theft", "Regulatory penalties", "Tax-season downtime"],
-    controls: [
-      { title: "Data security & privacy", body: "Encryption, access controls and secure storage for financial records." },
-      { title: "Secure communication", body: "Protect email and file transfers from interception." },
-      { title: "Threat detection", body: "Spot and stop attacks on high-value transactions." },
-      { title: "Secure cloud", body: "Flexible cloud access without exposing client files." },
-    ],
-  },
-];
-
-export const process = [
-  {
-    step: "Free assessment",
-    tagline: "Know where you stand.",
-    body: "We review your current security and IT setup and show you your vulnerabilities, at no cost.",
-  },
-  {
-    step: "Onboarding",
-    tagline: "Your security, your way.",
-    body: "A welcome call, a needs review, and a tailored security plan built around your business.",
-  },
-  {
-    step: "Integration",
-    tagline: "Seamless security, zero hassle.",
-    body: "We roll out tools and protections with simple training resources for your team.",
-  },
-  {
-    step: "Ongoing support",
-    tagline: "Always guarded, always ready.",
-    body: "Proactive monitoring, regular check-ins and reports on your security, plus a real person when you call.",
-  },
-];
+/* Engagement steps and the protection cycle live in src/content/how-it-works.ts. */
 
 export type Testimonial = {
   quote: string;
@@ -297,48 +203,7 @@ export const clients = [
   "Spiritt",
 ];
 
-export type CaseStudy = {
-  client: string;
-  industry: string;
-  title: string;
-  summary: string;
-  since: number;
-  outcomes: string[];
-  timeline: { year: string; event: string }[];
-};
-
-export const caseStudies: CaseStudy[] = [
-  {
-    client: "Mitchell Laboratories",
-    industry: "Manufacturing",
-    title: "From website hosting to Department of Defense-ready security",
-    summary:
-      "Strategic IT upgrades enabled Mitchell Laboratories to meet Department of Defense requirements, strengthen cybersecurity and support significant growth.",
-    since: 2002,
-    outcomes: ["Met DoD security requirements", "Secure site-to-site VPN between locations", "Two-factor auth and security awareness training for remote work"],
-    timeline: [
-      { year: "Pre-2002", event: "Website hosting, firewall replacement, email setup" },
-      { year: "2002", event: "Full maintenance contract: onsite support, antivirus, servers" },
-      { year: "Growth", event: "New sites joined via site-to-site VPN; hosted VoIP" },
-      { year: "2019+", event: "Stricter controls to meet DoD compliance; secure remote work" },
-    ],
-  },
-  {
-    client: "Spiritt",
-    industry: "Non-profit · Social services",
-    title: "HIPAA compliance and secure remote work for a growing non-profit",
-    summary:
-      "Our IT strategy moved Spiritt from break-fix to proactive management, with HIPAA compliance, cybersecurity and seamless remote work, so they can focus on the people they serve.",
-    since: 2006,
-    outcomes: ["HIPAA risk assessments and compliance audits", "Encryption, access controls and privacy policies", "Remote device management with remote disable"],
-    timeline: [
-      { year: "Before", event: "Break-fix repairs and basic antivirus, no IT staff" },
-      { year: "2006", event: "Structured maintenance contract: predictable costs" },
-      { year: "HIPAA", event: "Risk assessments, audits, encryption and access controls" },
-      { year: "Today", event: "Secure VPN access and managed devices from anywhere" },
-    ],
-  },
-];
+/* Case studies live in src/content/stories.ts. */
 
 export type TeamMember = { name: string; role: string; bio: string; initials: string };
 
@@ -429,27 +294,6 @@ export const helpOptions = [
   "Other",
 ];
 
-export const localBusinessJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: brand.name,
-  alternateName: brand.legacy,
-  description:
-    "Managed IT, cybersecurity and compliance services for small and mid-sized businesses and non-profits in Southern California since 1989.",
-  telephone: "+1-562-464-3644",
-  email: contact.email,
-  foundingDate: "1989",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: contact.street,
-    addressLocality: contact.city,
-    addressRegion: contact.region,
-    postalCode: contact.postal,
-    addressCountry: "US",
-  },
-  areaServed: ["Los Angeles County", "Orange County", "San Bernardino County"],
-  sameAs: [contact.linkedin, contact.instagram],
-};
 
 /* ------------------------------------------------------------------ */
 /* Round 2 additions                                                   */
@@ -492,13 +336,6 @@ export const images = {
   skyline: { src: "/img/skyline.jpg", alt: "Los Angeles skyline at night" },
 } as const;
 
-export const industryImages: Record<Industry["id"], (typeof images)[keyof typeof images]> = {
-  manufacturing: images.factory,
-  nonprofit: images.nonprofit,
-  medical: images.medical,
-  financial: images.finance,
-};
-
 export type EngagementModel = {
   id: string;
   name: string;
@@ -524,7 +361,7 @@ export const engagementModels: EngagementModel[] = [
     name: "Managed IT Agreement",
     kicker: "Most popular",
     summary: "Support for your whole team at one predictable monthly price, with proactive monitoring.",
-    includes: ["Unlimited help desk for your staff", "Proactive monitoring and maintenance", "Patching, backups and VPNs", "Strategic IT planning"],
+    includes: ["24/7 help desk for your whole team", "Proactive monitoring and maintenance", "Patching, backups and VPNs", "Strategic IT planning"],
     featured: true,
     help: "Managed IT / help desk",
   },
@@ -561,14 +398,14 @@ export const news: NewsItem[] = [
     kicker: "From the blog",
     title: "From one parent to another: lessons from the LAUSD data breach",
     cta: "Read the post",
-    href: "#results",
+    href: "/blog/from-one-parent-to-another-lessons-from-the-lausd-data-breach",
     image: images.skyline,
   },
   {
     kicker: "Client story",
     title: "How Spiritt achieved HIPAA compliance and secure remote work",
     cta: "Read the story",
-    href: "#results",
+    href: "/client-stories/spiritt",
     image: images.nonprofit,
   },
 ];
@@ -583,28 +420,32 @@ export const defenseLayers: DefenseLayer[] = [
   { id: "network", ring: 2, name: "Network", body: "Firewalls, site-to-site VPNs between locations, and secure Wi-Fi. Includes physical security cameras." },
   { id: "cloud", ring: 2, name: "Cloud", body: "Secure Microsoft 365 and cloud environments, from migration through day-to-day management." },
   { id: "backup", ring: 2, name: "Backup", body: "Automated offsite backups with tested restores, so ransomware never becomes a lost business." },
-  { id: "monitoring", ring: 3, name: "Monitoring & SIEM", body: "Continuous monitoring, log management and real-time threat detection across your environment." },
+  { id: "monitoring", ring: 3, name: "Monitoring & SIEM", body: "24/7 monitoring, log management and real-time threat detection across your environment." },
   { id: "compliance", ring: 4, name: "Compliance", body: "Risk assessments, audits, policies and controls for HIPAA, Department of Defense requirements and more." },
   { id: "engineers", ring: 4, name: "Local engineers", body: `Technicians based in ${contact.city}, a phone call away, onsite across LA and Orange County when needed.` },
 ];
 
-/** Data for the V3 lifecycle wheel. */
-export const lifecycle = [
-  { id: "assess", name: "Assess", body: "A free risk assessment maps your systems, users and vulnerabilities, and what compliance applies to you." },
-  { id: "protect", name: "Protect", body: "We harden endpoints, identity, email, network and cloud, and put tested backups in place." },
-  { id: "monitor", name: "Monitor", body: "Continuous monitoring and SIEM watch for threats while proactive maintenance prevents downtime." },
-  { id: "respond", name: "Respond", body: "When something happens, our local team contains it fast, remotely or onsite, following your incident plan." },
-  { id: "recover", name: "Recover", body: "We restore systems and data from verified backups, then close the gap so it can't happen twice." },
-];
-
 export const utilityLinks = [
-  { label: "Blog", href: "#results" },
-  { label: "Careers", href: "#contact" },
+  { label: "Blog", href: "/blog" },
+  { label: "Careers", href: "/about-us#careers" },
   { label: "Contact", href: "#contact" },
 ];
 
-/** Mega-menu groups for the header. */
-export const megaMenu = {
-  services: allServices.map((s) => ({ label: s.name, body: s.summary, href: "#services" })),
-  industries: industries.map((i) => ({ label: i.name, body: i.headline, href: "#industries" })),
+
+/** 404 page copy (src/app/not-found.tsx). */
+export const notFoundPage = {
+  eyebrow: "404",
+  h1: "This page doesn't exist.",
+  lead: "It may have moved when we rebuilt our site, or the link has a typo. Try one of the pages below, or call us. We pick up 24/7.",
+  suggestionLabel: "Were you looking for",
+  popularTitle: "Popular pages",
+  homeLabel: "Back to the homepage",
+  popular: [
+    { label: "Services", body: "Managed IT, cybersecurity, monitoring, cloud, backup and compliance.", href: "/services" },
+    { label: "Industries", body: "Manufacturing, non-profit, medical, and financial & CPA.", href: "/industries" },
+    { label: "How it works", body: "From a free assessment to 24/7 support, in four steps.", href: "/how-it-works" },
+    { label: "Client stories", body: "Case studies and what our clients say.", href: "/client-stories" },
+    { label: "Blog", body: "Cybersecurity news and lessons for SoCal businesses.", href: "/blog" },
+    { label: "About us", body: "A local IT partner in Whittier since 1989.", href: "/about-us" },
+  ],
 };

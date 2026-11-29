@@ -19,9 +19,18 @@ export type ContactFormClasses = {
  * Any element with `data-help="<option>"` anywhere on the page pre-selects that
  * option when clicked (used by "Get the free guide", "Something's broken", etc.).
  */
-export function ContactForm({ classes, submitLabel = "Send message" }: { classes: ContactFormClasses; submitLabel?: string }) {
+export function ContactForm({
+  classes,
+  submitLabel = "Send message",
+  defaultHelp,
+}: {
+  classes: ContactFormClasses;
+  submitLabel?: string;
+  /** Topic preselected in "How can we help?" (must be one of helpOptions). */
+  defaultHelp?: string;
+}) {
   const id = useId();
-  const [help, setHelp] = useState(helpOptions[0]);
+  const [help, setHelp] = useState(defaultHelp && helpOptions.includes(defaultHelp) ? defaultHelp : helpOptions[0]);
   const [sent, setSent] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
